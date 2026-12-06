@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App UI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .weather-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 380px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-box {
+            display: flex;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 5px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .search-box input {
+            background: transparent;
+            border: 0;
+            outline: 0;
+            color: white;
+            font-size: 16px;
+            padding: 10px 15px;
+            width: 70%;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .search-box button {
+            border: 0;
+            outline: 0;
+            background: #ff7675;
+            color: white;
+            border-radius: 25px;
+            width: 30%;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .search-box button:hover {
+            background: #e17055;
+        }
+
+        .weather-info img {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 10px;
+        }
+
+        .temp {
+            font-size: 56px;
+            font-weight: 700;
+        }
+
+        .city {
+            font-size: 24px;
+            font-weight: 500;
+            margin: 5px 0;
+        }
+
+        .condition {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 25px;
+        }
+
+        .details-grid {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 20px;
+        }
+
+        .col {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+        }
+
+        .col .icon {
+            font-size: 24px;
+        }
+
+        .col p {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .col span {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="weather-card">
+
+        <!-- Search Box -->
+        <div class="search-box">
+            <!-- ID: cityInput -->
+            <input type="text" id="cityInput" placeholder="Enter city name...">
+            <!-- ID: searchBtn -->
+            <button id="searchBtn">Search</button>
+        </div>
+
+       
+        <div class="weather-info">
+            
+            <img id="weatherIcon" src="https://cdn.weatherapi.com/weather/64x64/day/116.png" alt="weather icon">
+
+            >
+            <div class="temp" id="temp">--°C</div>
+
+           
+            <div class="city" id="city">City Name</div>
+
+            <div class="condition" id="condition"> weather condition</div>
+        </div>
+
+        <div class="details-grid">
+            <div class="col">
+                <div class="icon">💧</div>
+                <div>
+                   
+                    <p id="humidity">--%</p>
+                    <span>Humidity</span>
+                </div>
+            </div>
+            <div class="col">
+                <div class="icon">💨</div>
+                <div>
+                 
+                    <p id="windSpeed">-- km/h</p>
+                    <span>Wind Speed</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+   
+
+
+
+
+    <script>
+        
+            const inputcity = document.querySelector('#cityInput')
+            const searchbtn = document.querySelector('#searchBtn')
+            const apikey = "557d4bca3b9942079ae70259263006"
+            const humidityelement = document.getElementById('humidity')
+            const temperaturemeasure = document.getElementById('temp')
+            const windSpeed = document.getElementById('windSpeed')
+            const cityelement = document.getElementById('city')
+            const conditionElement = document.getElementById('condition') 
+            const weatherIcon = document.getElementById('weatherIcon')
+          searchbtn.addEventListener('click' , (e)=>{
+            const cityname = inputcity.value.trim()
+
+
+
+            if (cityname === "") {
+                alert('please enter cityname')
+                return
+        }
+        const weatherapi = `https://api.weatherapi.com/v1/current.json?key=${apikey}&q=${cityname}`
+
+        fetch(weatherapi)
+        .then(res => {
+            if(!res.ok) {
+                throw new Error("City not found");
+            }
+            return res.json()
+        })
+        .then(data =>{
+         temperaturemeasure.innerHTML = `${data.current.temp_c}`
+         cityelement.innerHTML = `${data.location.name},${data.location.country}`  
+         conditionElement.innerHTML = data.current.condition.text
+         humidityelement.innerHTML = `${data.current.humidity}%`
+         windSpeed.innerHTML = `${data.current.wind_kph}km/h`
+         weatherIcon.src = `https:${data.current.condition.icon}`
+        }).catch(Error =>{
+            alert("error please check the error")
+            console.log(Error);
+            
+        })
+})
+      
+
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Scheme Switcher</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #ffffff; /* Default background */
+    transition: background-color 0.3s ease; /* Smooth color change effect */
+}
+
+.switcher-container {
+    text-align: center;
+}
+
+h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.row {
+    display: flex;
+    justify-content: center;
+    gap: 5px; /* Boxes ke darmiyan halka sa gap */
+}
+
+.row-bottom {
+    margin-top: 5px; /* Top aur bottom row ka gap */
+}
+
+.box {
+    width: 80px;
+    height: 80px;
+    border: 2px solid #000000;
+    cursor: pointer;
+    display: inline-block;
+}
+
+
+#grey { background-color: #777777; }
+#white1 { background-color: #ffffff; }
+#blue { background-color: #0000ff; }
+#yellow { background-color: #ffff00; }
+#orange { background-color: orange; }
+
+.instruction {
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin-top: 25px;
+}
+    </style>
+</head>
+<body>
+
+    <div class="switcher-container">
+        <h2>Color Scheme Switcher</h2>
+        
+      
+            <span class="box" id="grey"></span>
+            <span class="box" id="white"></span>
+            <span class="box" id="blue"></span>
+
+        
+       
+            <span class="box" id="yellow"></span>
+            <span class="box" id="orange"></span>
+    
+
+        <p class="instruction">
+            Try clicking on one of the colors above <br>
+            to change the background color of this page!
+        </p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

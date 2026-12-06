@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App</title>
+    
+    <style>
+        /* Base Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #71b7e6, #9b59b6);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Quiz Card Container */
+        .quiz-container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 550px;
+            overflow: hidden;
+            padding: 30px;
+        }
+
+        /* Header */
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+
+        .quiz-header h2 {
+            color: #333;
+            font-size: 24px;
+        }
+
+        /* Question Section */
+        .question-section {
+            margin-bottom: 25px;
+        }
+
+        #question {
+            color: #2c3e50;
+            font-size: 18px;
+            line-height: 1.5;
+            font-weight: 600;
+        }
+
+        /* Options Container (Grid/Flex Layout) */
+        .options-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        /* Options Buttons (JS se generate hone wale elements par apply hoga) */
+        .option-btn {
+            background-color: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 14px 20px;
+            font-size: 16px;
+            color: #495057;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            width: 100%;
+            outline: none;
+        }
+
+        /* Hover aur Active Effects */
+        .option-btn:hover {
+            background-color: #e8f4fd;
+            border-color: #3498db;
+            color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .option-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        .quiz-footer {
+            text-align: center;
+            border-top: 2px solid #f0f0f0;
+            padding-top: 15px;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+    </style>
+    </head>
+<body>
+
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <h2>Knowledge Quiz</h2>
+        </div>
+
+        <div class="question-section">
+            <h3 id="question">Question loading...</h3>
+        </div>
+
+        <div id="options-container" class="options-section">
+            </div>
+
+        <div class="quiz-footer">
+            <p>Best of Luck!</p>
+        </div>
+    </div>
+
+    <script>
+       const quetionElement = document.getElementById('question')
+       const optionContainer = document.getElementById('options-container')
+        let quizQuetion= [];
+        let CurrentQuizQuetionIndex = 0;
+         
+
+        function quizcolector(){
+              const myapi = "https://opentdb.com/api.php?amount=5&category=18&difficulty=easy&type=multiple"
+               
+              fetch(myapi)
+              .then(res =>{
+                if (!res.ok) {
+                  throw new Error("not found")  
+                }
+                
+                return res.json()
+              })
+              .then( dataquiz =>{
+                 quizQuetion = dataquiz.results;
+                 displayQuetion()
+
+              }).catch(Error =>{
+                alert("please check the Error")
+                console.log(Error);
+                
+              })
+        }
+        function displayQuetion(){
+            if (quizQuetion.length === 0 || CurrentQuizQuetionIndex >= quizQuetion.length) {
+                quetionElement.innerHTML = "quiz finished "
+                optionContainer.innerHTML = "";
+                return;
+            }
+            optionContainer.innerHTML = "";
+           let CurrentQuetionData= quizQuetion[CurrentQuizQuetionIndex]
+           quetionElement.innerHTML = CurrentQuetionData.question
+           let options = [...CurrentQuetionData.incorrect_answers]
+           const randomIndex =  Math.floor(Math.random() * (options.length + 1));
+           options.splice(randomIndex , 0 , CurrentQuetionData.correct_answer);
+
+           options.forEach( option=> {
+            const Button = document.createElement('button')
+             Button.innerHTML = option;
+            Button.classList.add('option-btn')
+
+
+             Button.addEventListener('click' , ()=> checkAnswer(option , CurrentQuetionData.correct_answer));
+             optionContainer.appendChild(Button)
+           });
+        }
+
+        function  checkAnswer( selectOption , correctOption) {
+            if (selectOption === correctOption) {
+               alert("coorect Answer") 
+            }
+            else{
+                alert(`you are wrong correct answer is ${correctOption}`)
+            }
+            CurrentQuizQuetionIndex++;
+            displayQuetion()
+        }
+        quizcolector()
+
+    </script>
+</body>
+</html>

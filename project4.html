@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Number Guessing Game</title>
+    <style>
+        /* Modern CSS Reset & Fonts */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        /* Glassmorphism Wrapper Card */
+        #wrapper {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        @media (hover: hover) {
+            #wrapper:hover {
+                transform: translateY(-5px);
+            }
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        /* Form Styling */
+        .form {
+            margin: 30px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        #guess {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            text-align: left;
+            margin-left: 5px;
+        }
+
+        .guessField {
+            background: rgba(15, 23, 42, 0.6);
+            border: 2px solid #334155;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 1.3rem;
+            color: #fff;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .guessField:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+        }
+
+        .guessSubmit {
+            background: linear-gradient(135deg, #38bdf8, #4f46e5);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+            width: 100%;
+        }
+
+        @media (hover: hover) {
+            .guessSubmit:hover {
+                transform: scale(1.02);
+                box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+                filter: brightness(1.1);
+            }
+        }
+
+        .guessSubmit:active {
+            transform: scale(0.98);
+        }
+
+        /* Results Panel */
+        .resultParas {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .resultParas p {
+            margin-bottom: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #cbd5e1;
+        }
+
+        .guesses {
+            color: #38bdf8;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            word-break: break-word;
+            text-align: right;
+            max-width: 60%;
+        }
+
+        .lastResult {
+            background: #ef4444;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* Hints (Low or High) styling */
+        .lowOrHi h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: 10px;
+            animation: popIn 0.3s ease-out;
+        }
+
+        /* Dynamic Start New Game Button Style (Applies to the JS injected tag) */
+        .button h2 {
+            background: linear-gradient(135deg, #22c55e, #16a34a) !important;
+            color: white;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 1.1rem !important;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.2);
+            transition: all 0.2s ease;
+            margin-top: 15px;
+        }
+
+        @media (hover: hover) {
+            .button h2:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 15px rgba(34, 197, 94, 0.4);
+            }
+        }
+
+        /* Target target styling for 'newGame' or 'new game' query selector from JS */
+        #newGame, [id="new game"] {
+            cursor: pointer;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Mobile Layout */
+        @media (max-width: 480px) {
+            #wrapper {
+                padding: 25px 20px;
+                border-radius: 18px;
+            }
+            h1 { font-size: 1.8rem; }
+            p { font-size: 0.88rem; }
+            .form { margin: 20px 0; }
+            .guessField { padding: 12px; font-size: 1.15rem; }
+            .guessSubmit { padding: 12px; font-size: 1rem; }
+            .resultParas { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="wrapper">
+        <h1>Number guessing game</h1>
+        <p>Try and guess a random number between 1 and 100.</p>
+        <p>You have 10 attempts to guess the right number.</p>
+        
+        <form class="form">
+            <label for="guessField" id="guess">Guess a number</label>
+            <input type="text" id="guessField" class="guessField">
+            <input type="submit" id="subt" value="Submit guess" class="guessSubmit">
+        </form>
+
+        <div class="resultParas">
+            <p>Previous Guesses: <span class="guesses"></span></p>
+            <p>Guesses Remaining: <span class="lastResult">10</span></p>
+            <p class="lowOrHi"></p>
+        </div>
+    </div>
+<script src="script3.js"></script>
+</body>
+</html>
